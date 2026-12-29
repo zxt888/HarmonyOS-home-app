@@ -1,4 +1,5 @@
 import { window } from '@kit.ArkUI';
+import { setStatusBarColor } from '../../utils/statusBar'
 
 import { IColor } from '../../models/HomeData';
 
@@ -19,9 +20,7 @@ export default struct Index {
     this.windowClass = await window.getLastWindow(getContext(this))
 
     if (this.isDark) {
-      this.windowClass!.setWindowSystemBarProperties({
-        statusBarContentColor: '#000000'
-      })
+      setStatusBarColor(this.windowClass, '#000000')
     }
   }
 
@@ -46,12 +45,10 @@ export default struct Index {
       this.bgColor = 'rgba(255, 255, 255, 0)'
       this.fontColor = 'rgb(255, 255, 255)'
 
-      if (this.isDark) {
+      if (this.isDark || !this.windowClass) {
         return
       }
-      this.windowClass!.setWindowSystemBarProperties({
-        statusBarContentColor: '#FFFFFF'
-      })
+      setStatusBarColor(this.windowClass, '#FFFFFF', true)
 
     } else if (this.scrollY <= 100) {
       // 渐变中（透明度 0 -> 1）
@@ -63,12 +60,10 @@ export default struct Index {
       this.bgColor = `rgb(255, 255, 255)`
       this.fontColor = `rgb(0, 0, 0)`
 
-      if (this.isDark) {
+      if (this.isDark || !this.windowClass) {
         return
       }
-      this.windowClass!.setWindowSystemBarProperties({
-        statusBarContentColor: '#000000'
-      })
+      setStatusBarColor(this.windowClass, '#000000', true)
     }
   }
 

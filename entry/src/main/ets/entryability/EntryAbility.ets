@@ -1,6 +1,7 @@
 import { AbilityConstant, UIAbility, Want } from '@kit.AbilityKit';
 import { hilog } from '@kit.PerformanceAnalysisKit';
 import { window } from '@kit.ArkUI';
+import { setStatusBarColor } from '../utils/statusBar'
 
 export default class EntryAbility extends UIAbility {
   onCreate(want: Want, launchParam: AbilityConstant.LaunchParam): void {
@@ -37,9 +38,7 @@ export default class EntryAbility extends UIAbility {
     AppStorage.setOrCreate('topHeight', px2vp(topHeight));
     AppStorage.setOrCreate('bottomHeight', px2vp(bottomHeight));
     // 设置状态栏的颜色
-    windowClass.setWindowSystemBarProperties({
-      statusBarContentColor: '#ffffff', // 状态栏文字颜色
-    })
+    setStatusBarColor(windowClass, '#FFFFFF')
     // 3. 获取屏幕宽度
     const props = windowClass.getWindowProperties();
     const windowWidth = props.windowRect.width; // 注意单位是px
