@@ -6,6 +6,7 @@ import My from './My'
 
 import rvp from '../utils/responsive'
 import { window } from '@kit.ArkUI'
+import { setStatusBarColor } from '../utils/statusBar'
 
 // PersistentStorage 特点：需要再首个页面进行初始化
 PersistentStorage.persistProp('token', '')
@@ -17,9 +18,7 @@ struct Index {
   @State currentTabBarIndex: number = 0;
   setNavBarColor = async (color: string) => {
     const windowClass = await window.getLastWindow(getContext(this))
-    windowClass.setWindowSystemBarProperties({
-      statusBarContentColor: color
-    })
+    setStatusBarColor(windowClass, color)
   }
 
   @Builder
